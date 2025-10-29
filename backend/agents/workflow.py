@@ -9,7 +9,13 @@ from typing import Iterable, Sequence
 
 from dotenv import load_dotenv
 
-from agents import Agent, Runner, WebSearchTool, set_default_openai_api
+from agents import (
+  Agent,
+  Runner,
+  WebSearchTool,
+  set_default_openai_api,
+  set_default_openai_key,
+)
 from agents.extensions.handoff_prompt import RECOMMENDED_PROMPT_PREFIX
 
 SIFEN_DEFAULT_TASK_LIST = """
@@ -25,7 +31,12 @@ Roles:
 
 def _ensure_openai_configuration(api_key: str | None = None):
   load_dotenv(override=True)
-  set_default_openai_api(api_key or os.getenv("OPENAI_API_KEY"))
+  resolved_key = api_key or os.getenv("OPENAI_API_KEY")
+  if not resolved_key:
+    raise RuntimeError("OPENAI_API_KEY no está configurada para la orquestación SIFEN.")
+
+  set_default_openai_key(resolved_key)
+  set_default_openai_api("responses")
 
 
 def build_sifen_agent_network(
@@ -114,6 +125,7 @@ async def run_sifen_workflow(
   api_key: str | None = None,
   mcp_servers: Sequence[object] | None = None,
   enable_web_search: bool = True,
+  model: str = "gpt-4o",
 ) -> Runner.Result:
   """
   Executes the standard multi-role flow and returns the Runner result.
@@ -121,7 +133,7 @@ async def run_sifen_workflow(
   _ensure_openai_configuration(api_key)
 
   agents = build_sifen_agent_network(
-    model="gpt-4o",
+    model=model,
     mcp_servers=mcp_servers,
     enable_web_search=enable_web_search,
   )

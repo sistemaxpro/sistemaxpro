@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "frontend: npm start",
+      "type": "npm",
+      "script": "start",
+      "path": ".",
+      "problemMatcher": [],
+      "group": "build",
+      "detail": "Launches the Vite development server"
+    },
+    {
+      "label": "backend: starlette api",
+      "type": "shell",
+      "command": "${workspaceFolder}/venv/bin/python",
+      "args": [
+        "-m",
+        "backend.api"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}"
+        }
+      },
+      "problemMatcher": [],
+      "group": "build",
+      "detail": "Starts the Starlette API with auto-reload"
+    },
+    {
+      "label": "tests: vitest",
+      "type": "npm",
+      "script": "test",
+      "path": ".",
+      "problemMatcher": [],
+      "group": "test",
+      "detail": "Runs the Vitest suite once"
+    }
+  ]
+}

@@ -18,11 +18,12 @@ from backend.agents import (
 # MAIN
 # -----------------------------
 async def main():
-    async with MockMCPServer(name="Mock Codex") as codex_mcp_server:
+    async with MockMCPServer(name="Mock GPT-4o Codex") as codex_mcp_server:
         result = await run_sifen_workflow(
             task_list=SIFEN_DEFAULT_TASK_LIST,
             max_turns=20,
             mcp_servers=[codex_mcp_server],
+            model="gpt-4o",
         )
         print("\n=== RESULTADO FINAL ===\n")
         print(result.final_output)
